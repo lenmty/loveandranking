@@ -286,12 +286,13 @@ export function App() {
   const cardsById = useMemo(() => new Map(cards.map((card) => [card.id, card])), []);
   const tierCharacterCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    state.tiers.forEach((tier) => tier.cards.forEach((id) => {
-      const character = cardsById.get(id)?.character;
-      if (character) counts.set(character, (counts.get(character) ?? 0) + 1);
+    state.tiers.forEach((tier) => cardDisplayUnits(tier.cards, cardsById, state.mythGrouping).forEach(({ members }) => {
+      new Set(members.map((member) => member.character)).forEach((character) => {
+        counts.set(character, (counts.get(character) ?? 0) + 1);
+      });
     }));
     return counts;
-  }, [state.tiers, cardsById]);
+  }, [state.tiers, state.mythGrouping, cardsById]);
   const rankedCharacters = characters.filter((character) => (tierCharacterCounts.get(character) ?? 0) > 0);
   const highlightEnabled = rankedCharacters.length >= 2;
   const activeHighlight = highlightEnabled && rankedCharacters.includes(highlightCharacter as typeof characters[number]) ? highlightCharacter : null;
