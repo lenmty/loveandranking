@@ -67,6 +67,7 @@ function Icon({ name, size = 18 }: { name: string; size?: number }) {
     arrow: <><path d="M7 7h10v10"/><path d="m17 7-10 10"/></>,
     myth: <><rect x="8" y="8" width="12" height="12"/><path d="M16 8V6H6v10h2"/></>,
     swap: <><path d="m16 3 4 4-4 4M4 7h16M8 21l-4-4 4-4m12 4H4"/></>,
+    'favorite-person': <><circle cx="12" cy="6.5" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,
   };
   return <svg {...common}>{shapes[name] ?? null}</svg>;
 }
@@ -137,9 +138,9 @@ function cardDropPosition(container: HTMLElement, clientX: number, clientY: numb
   return { index: Number(last.dataset.cardIndex) + Number(last.dataset.cardSpan ?? 1), anchorId: last.dataset.cardId ?? null, after: true };
 }
 
-function TierRow({ tier, index, total, cardsById, groupMyths, reorderId, dropTarget, draggingId, dragSourceRemoved, t, language, onRename, onColor, onDelete, onClear, onCreate, onTierPointerDown, onMove, onOpen, onDragStart }: {
+function TierRow({ tier, index, total, cardsById, groupMyths, highlightCharacter, reorderId, dropTarget, draggingId, dragSourceRemoved, t, language, onRename, onColor, onDelete, onClear, onCreate, onTierPointerDown, onMove, onOpen, onDragStart }: {
   tier: Tier; index: number; total: number; cardsById: Map<string, Card>; reorderId: string | null;
-  groupMyths: boolean;
+  groupMyths: boolean; highlightCharacter: string | null;
   dropTarget: AppState['dropTarget']; draggingId: string | null; dragSourceRemoved: boolean;
   t: Record<string, string>; language: Language; onRename: (id: string, name: string) => void;
   onColor: (id: string, color: string) => void; onDelete: (id: string) => void;
@@ -180,7 +181,7 @@ function TierRow({ tier, index, total, cardsById, groupMyths, reorderId, dropTar
     <div className={`tier-content drop-zone ${dropTarget?.zone === tier.id ? 'is-drop-target' : ''}`} data-drop-zone={tier.id} data-drop-count={tier.cards.length}>
       {tierCards.map(({ card, members, index: cardIndex, span }) => <Fragment key={card.id}>
         {dropTarget?.zone === tier.id && dropTarget.anchorId === card.id && !dropTarget.after && <CardInsertionSlot tier/>}
-        <CardTile card={card} pairCount={members.length} displaySpan={span} language={language} index={cardIndex} zone={tier.id} isDragging={draggingId === card.id} dragSourceRemoved={dragSourceRemoved && draggingId === card.id} onOpen={onOpen} onDragStart={onDragStart}/>
+        <CardTile card={card} pairCount={members.length} displaySpan={span} language={language} index={cardIndex} zone={tier.id} dimmed={!!highlightCharacter && card.character !== highlightCharacter} isDragging={draggingId === card.id} dragSourceRemoved={dragSourceRemoved && draggingId === card.id} onOpen={onOpen} onDragStart={onDragStart}/>
         {dropTarget?.zone === tier.id && dropTarget.anchorId === card.id && dropTarget.after && <CardInsertionSlot tier/>}
       </Fragment>)}
       {dropTarget?.zone === tier.id && dropTarget.anchorId === null && <CardInsertionSlot tier/>}
@@ -224,12 +225,12 @@ function CardInsertionSlot({ tier = false }: { tier?: boolean }) {
   return <span className={`card-insertion-slot ${tier ? 'card-insertion-slot--tier' : ''}`} aria-hidden="true"/>;
 }
 
-function CardTile({ card, pairCount = 1, displaySpan = 1, language, index, zone, isDragging, dragSourceRemoved, onOpen, onDragStart }: {
+function CardTile({ card, pairCount = 1, displaySpan = 1, language, index, zone, dimmed = false, isDragging, dragSourceRemoved, onOpen, onDragStart }: {
   pairCount?: number; displaySpan?: number;
-  card: Card; language: Language; index: number; zone: string; isDragging: boolean; dragSourceRemoved: boolean;
+  card: Card; language: Language; index: number; zone: string; dimmed?: boolean; isDragging: boolean; dragSourceRemoved: boolean;
   onOpen: (id: string) => void; onDragStart: (id: string, event: PointerEvent) => void;
 }) {
-  return <article className={`card-tile ${zone === 'pool' ? 'card-tile--pool' : 'card-tile--tier'} ${pairCount > 1 ? 'card-tile--myth-stack' : ''} ${isDragging ? 'card-tile--dragging' : ''} ${dragSourceRemoved ? 'card-tile--dragging-away' : ''}`} data-card-id={card.id} data-card-index={index} data-card-span={displaySpan} data-card-zone={zone}>
+  return <article className={`card-tile ${zone === 'pool' ? 'card-tile--pool' : 'card-tile--tier'} ${pairCount > 1 ? 'card-tile--myth-stack' : ''} ${dimmed ? 'card-tile--dimmed' : ''} ${isDragging ? 'card-tile--dragging' : ''} ${dragSourceRemoved ? 'card-tile--dragging-away' : ''}`} data-card-id={card.id} data-card-index={index} data-card-span={displaySpan} data-card-zone={zone}>
     {pairCount > 1 && <span className="myth-stack-layers" aria-hidden="true"><i/><i/></span>}
     <button className="card-image-button" type="button" onClick={() => onOpen(card.id)} aria-label={`${labelForCharacter(card, language)} — ${card.name}`}>
             <img className="card-image" src={cardImageUrl(card.image)} alt={`${labelForCharacter(card, language)} — ${card.name}`} loading="lazy" draggable={false} onContextMenu={(event) => event.preventDefault()}/>
@@ -241,6 +242,10 @@ function CardTile({ card, pairCount = 1, displaySpan = 1, language, index, zone,
 
 export function App() {
   const [state, dispatchBase] = useReducer((current: AppState, action: Parameters<typeof reducer>[1]) => reducer(current, action, cards), undefined, () => loadAppState(cards));
+  const [highlightCharacter, setHighlightCharacter] = useState<string | null>(() => {
+    try { return window.localStorage.getItem('cardrank-highlight-character-v1'); } catch { return null; }
+  });
+  const [mobileHighlightOpen, setMobileHighlightOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [incomingRanking, setIncomingRanking] = useState<SharedRanking | null>(null);
@@ -279,6 +284,37 @@ export function App() {
   const dispatch = dispatchBase;
   const t = copy[state.language];
   const cardsById = useMemo(() => new Map(cards.map((card) => [card.id, card])), []);
+  const tierCharacterCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    state.tiers.forEach((tier) => tier.cards.forEach((id) => {
+      const character = cardsById.get(id)?.character;
+      if (character) counts.set(character, (counts.get(character) ?? 0) + 1);
+    }));
+    return counts;
+  }, [state.tiers, cardsById]);
+  const rankedCharacters = characters.filter((character) => (tierCharacterCounts.get(character) ?? 0) > 0);
+  const highlightEnabled = rankedCharacters.length >= 2;
+  const activeHighlight = highlightEnabled && rankedCharacters.includes(highlightCharacter as typeof characters[number]) ? highlightCharacter : null;
+  useEffect(() => {
+    if (!activeHighlight && highlightCharacter !== null) setHighlightCharacter(null);
+  }, [activeHighlight, highlightCharacter]);
+  useEffect(() => {
+    try {
+      if (activeHighlight) window.localStorage.setItem('cardrank-highlight-character-v1', activeHighlight);
+      else window.localStorage.removeItem('cardrank-highlight-character-v1');
+    } catch { /* Keep the table usable when storage is unavailable. */ }
+  }, [activeHighlight]);
+  const toggleHighlight = (character: string) => {
+    if (!highlightEnabled) return;
+    setHighlightCharacter((current) => current === character ? null : character);
+  };
+  const renderHighlightButtons = () => characters.map((character) => {
+    const count = tierCharacterCounts.get(character) ?? 0;
+    return <button key={character} className={`favorite-highlight-button ${activeHighlight === character ? 'is-selected' : ''}`} type="button"
+      disabled={!highlightEnabled || count === 0} aria-pressed={activeHighlight === character} onClick={() => toggleHighlight(character)}>
+      {characterNames[character][state.language]} {count}
+    </button>;
+  });
 
   useLayoutEffect(() => {
     const tierId = pendingTierScrollRef.current;
@@ -669,7 +705,7 @@ export function App() {
   };
 
   const renderTierCard = (tier: Tier, index: number, total: number) => (
-    <TierRow key={tier.id} tier={tier} index={index} total={total} cardsById={cardsById} groupMyths={state.mythGrouping} reorderId={state.tierReorderId}
+    <TierRow key={tier.id} tier={tier} index={index} total={total} cardsById={cardsById} groupMyths={state.mythGrouping} highlightCharacter={activeHighlight} reorderId={state.tierReorderId}
       dropTarget={state.dropTarget} draggingId={state.dragging} dragSourceRemoved={dragSourceRemoved} t={t} language={state.language}
       onRename={(id, name) => dispatch({ type: 'rename-tier', id, name })}
       onColor={(id, color) => dispatch({ type: 'color-tier', id, color })}
@@ -912,10 +948,15 @@ export function App() {
           <button className="icon-button share-button" type="button" onClick={shareRanking} aria-label={t.share} title={t.share}><Icon name="share" size={17}/></button>
         </div>
         <div className="section-management-actions">
+          <div className="favorite-highlight-controls">{renderHighlightButtons()}</div>
+          <button className={`icon-button mobile-favorite-highlight-toggle ${activeHighlight ? 'is-selected' : ''}`} type="button"
+            aria-label={t.highlightFavorites} title={t.highlightFavorites} aria-expanded={mobileHighlightOpen}
+            onClick={() => setMobileHighlightOpen((open) => !open)}><Icon name="favorite-person" size={18}/></button>
           <button className="tier-reset-button" type="button" onClick={() => setConfirmation({ type: 'return-all' })}>{t.returnAllButton}</button>
           <button className="tier-reset-button" type="button" onClick={() => setConfirmation({ type: 'full-reset' })}>{t.fullResetButton}</button>
         </div>
       </div>
+      {mobileHighlightOpen && <div className="favorite-highlight-mobile-row">{renderHighlightButtons()}</div>}
       <div className="tier-list">{state.tiers.map((tier, index) => <Fragment key={tier.id}>
         {state.tierReorderId && tierInsertionBoundary === index && <div className="tier-insertion-slot" aria-hidden="true"/>}
         {renderTierCard(tier, index, state.tiers.length)}

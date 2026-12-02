@@ -2,7 +2,7 @@ import type { Language } from './types';
 
 export const copy = {
   ru: {
-    title: 'LoveAndRanking', subtitle: 'Рейтинг воспоминаний Love and Deepspace', export: 'Экспорт PNG', exporting: 'Идёт экспорт', share: 'Поделиться', groupMyths: 'Группировать мифы',
+    title: 'LoveAndRanking', subtitle: 'Рейтинг воспоминаний Love and Deepspace', export: 'Экспорт PNG', exporting: 'Идёт экспорт', share: 'Поделиться', groupMyths: 'Группировать мифы', highlightFavorites: 'Подсветить фаворита в таблице',
     mythPair: 'Пара мифа', swapMythOrder: 'Поменять порядок карт в пачке',
     addTier: 'Добавить уровень', pool: 'Карты', search: 'Поиск по названию',
     sortDate: 'По дате', sortRarity: 'По редкости', sortCharacter: 'По фавориту',
@@ -35,7 +35,7 @@ export const copy = {
     shareLink: 'Ссылка на рейтинг', copyLink: 'Скопировать ссылку', shareCopyFailed: 'Не удалось скопировать ссылку. Выделите её и скопируйте вручную.',
   },
   en: {
-    title: 'LoveAndRanking', subtitle: 'Rank Love and Deepspace memories', export: 'Export PNG', exporting: 'Exporting', share: 'Share', groupMyths: 'Group myths',
+    title: 'LoveAndRanking', subtitle: 'Rank Love and Deepspace memories', export: 'Export PNG', exporting: 'Exporting', share: 'Share', groupMyths: 'Group myths', highlightFavorites: 'Highlight a Love Interest in the ranking',
     mythPair: 'Myth pair', swapMythOrder: 'Swap the order of memories in the pair',
     addTier: 'Add tier', pool: 'Memories', search: 'Search memories',
     sortDate: 'By date', sortRarity: 'By rarity', sortCharacter: 'By Love Interest',
