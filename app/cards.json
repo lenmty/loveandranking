@@ -4022,5 +4022,54 @@
     "type": "lunar",
     "releaseDate": "2026-11-25",
     "image": "zayne_sips_of_sweetness_4_lunar_2026-11-25.webp"
+  },
+  {
+    "id": "card_d4f93f",
+    "name": "Starwoven Bliss",
+    "character": "Xavier",
+    "rarity": 4,
+    "type": "solar",
+    "releaseDate": "2026-12-03",
+    "image": "xavier_starwoven_bliss_4_solar_2026-12-03.webp"
+  },
+  {
+    "id": "card_9eaebd",
+    "name": "Starwoven Night",
+    "character": "Xavier",
+    "rarity": 4,
+    "type": "solar",
+    "releaseDate": "2026-12-03",
+    "image": "xavier_starwoven_night_4_solar_2026-12-03.webp"
+  },
+  {
+    "id": "card_cd1303",
+    "name": "Star Touch",
+    "character": "Xavier",
+    "rarity": 3,
+    "type": "lunar",
+    "releaseDate": "2026-12-03",
+    "image": "xavier_star_touch_3_lunar_2026-12-03.webp"
+  },
+  {
+    "id": "card_c8007f",
+    "name": "Everlight Firstcall",
+    "character": "Xavier",
+    "rarity": 5,
+    "type": "solar",
+    "releaseDate": "2026-12-03",
+    "image": "xavier_everlight_firstcall_5_solar_2026-12-03_pair1.webp",
+    "mythName": "All To Dust",
+    "mythOrder": 1
+  },
+  {
+    "id": "card_3ada6b",
+    "name": "Everlight Wilting",
+    "character": "Xavier",
+    "rarity": 5,
+    "type": "solar",
+    "releaseDate": "2026-12-03",
+    "image": "xavier_everlight_wilting_5_solar_2026-12-03_pair2.webp",
+    "mythName": "All To Dust",
+    "mythOrder": 2
   }
 ]
