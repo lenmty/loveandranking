@@ -4071,5 +4071,14 @@
     "image": "xavier_everlight_wilting_5_solar_2026-12-03_pair2.webp",
     "mythName": "All To Dust",
     "mythOrder": 2
+  },
+  {
+    "id": "card_aef259",
+    "name": "Hushed Floratale",
+    "character": "Sylus",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-18",
+    "image": "sylus_hushed_floratale_5_lunar_2026-12-18.webp"
   }
 ]
