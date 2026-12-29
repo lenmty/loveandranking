@@ -4080,5 +4080,113 @@
     "type": "lunar",
     "releaseDate": "2026-12-18",
     "image": "sylus_hushed_floratale_5_lunar_2026-12-18.webp"
+  },
+  {
+    "id": "card_cd827c",
+    "name": "Unquiet Throne",
+    "character": "Xavier",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "xavier_unquiet_throne_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_43bcc9",
+    "name": "Foretold Arrival",
+    "character": "Zayne",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "zayne_foretold_arrival_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_60a74b",
+    "name": "Plighted Strings",
+    "character": "Zayne",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "zayne_plighted_strings_5_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_b70c4f",
+    "name": "Blossoms Rejoice",
+    "character": "Xavier",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "xavier_blossoms_rejoice_5_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_e76516",
+    "name": "Destinies Inscribed",
+    "character": "Rafayel",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "rafayel_destinies_inscribed_5_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_866372",
+    "name": "Burning Embrace",
+    "character": "Rafayel",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "rafayel_burning_embrace_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_738eee",
+    "name": "Jadebound Troth",
+    "character": "Sylus",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "sylus_jadebound_troth_5_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_cc494a",
+    "name": "Crimson Captives",
+    "character": "Sylus",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "sylus_crimson_captives_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_f961c1",
+    "name": "Slow Thaw",
+    "character": "Sylus",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "sylus_slow_thaw_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_01477b",
+    "name": "Snow-Kissed",
+    "character": "Zayne",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "zayne_snow-kissed_4_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_04fe21",
+    "name": "Windborne Wishes",
+    "character": "Caleb",
+    "rarity": 5,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "caleb_windborne_wishes_5_lunar_2026-12-29.webp"
+  },
+  {
+    "id": "card_683f6d",
+    "name": "Fevered Dreams",
+    "character": "Caleb",
+    "rarity": 4,
+    "type": "lunar",
+    "releaseDate": "2026-12-29",
+    "image": "caleb_fevered_dreams_4_lunar_2026-12-29.webp"
   }
 ]
